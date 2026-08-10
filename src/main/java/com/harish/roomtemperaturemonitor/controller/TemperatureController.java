@@ -1,5 +1,5 @@
 package com.harish.roomtemperaturemonitor.controller;
-
+import java.time.ZoneId;
 import com.harish.roomtemperaturemonitor.entity.TemperatureReading;
 import com.harish.roomtemperaturemonitor.repository.TemperatureReadingRepository;
 import org.springframework.web.bind.annotation.*;
@@ -35,7 +35,7 @@ public class TemperatureController {
         TemperatureReading reading = new TemperatureReading(
                 request.temperature(),
                 request.humidity(),
-                LocalDateTime.now()
+                LocalDateTime.now(ZoneId.of("Asia/Kolkata"))
         );
 
         repository.save(reading);
